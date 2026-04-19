@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Mission Control</title>
+    <style>
+        :root {
+            --bg: #f2f4f7;
+            --card: #ffffff;
+            --navy: #000080; /* Navy Blue */
+            --hazegray: #8e908f; /* Haze Gray */
+            --header-bg: #1a1c20;
+            --accent: #3498db;
+            --text: #333;
+        }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 30px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            padding: 30px; 
+            background: var(--header-bg); 
+            color: white;
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--navy);
+        }
+        h1 { font-weight: 300; margin: 5px 0; font-size: 2.2rem; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .date { color: var(--hazegray); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 600; }
+        .clock { font-size: 1.7rem; font-weight: bold; margin-bottom: 10px; color: #ffffff; }
+
+        /* Enhanced Weather Box */
+        .weather-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .weather-box:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+        }
+        .weather-link {
+            display: block;
+            color: #ffffff !important; /* Forces link to stay white */
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .weather-image {
+            display: block;
+            border-radius: 8px;
+            max-width: 100%;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
+        .card { background: var(--card); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 5px solid var(--navy); }
+        .card.facts { border-top-color: #e67e22; }
+        .card.bias { border-top-color: #9b59b6; }
+        .card.deep { border-top-color: #27ae60; }
+
+        h2 { font-size: 1rem; margin-top: 0; margin-bottom: 20px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+        
+        .btn-list { display: flex; flex-direction: column; gap: 12px; }
+        .btn { 
+            display: block; 
+            padding: 14px 15px; 
+            background: #f8f9fa; 
+            color: var(--primary); 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            transition: all 0.2s ease;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        .btn:hover { background: var(--navy); color: white; border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        
+        .live-label { font-size: 0.65rem; background: #e74c3c; color: white; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="clock" id="clock">00:00:00 AM</div>
+        <div class="date" id="date"></div>
+        <h1>Morning Briefing</h1>
+        
+        <div class="weather-box">
+            <a href="https://wttr.in/East+Liverpool" target="_blank" class="weather-link">
+                Local Forecast: East Liverpool 
+                <img class="weather-image" src="https://wttr.in/East+Liverpool_3pqn_lang=en.png" alt="Weather Forecast">
+            </a>
+        </div>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Catholic Perspective</h2>
+            <div class="btn-list">
+                <a href="https://www.ewtnnews.com/" target="_blank" class="btn">EWTN News</a>
+                <a href="https://www.pillarcatholic.com/" target="_blank" class="btn">The Pillar</a>
+            </div>
+        </div>
+
+        <div class="card facts">
+            <h2>Just the Facts <span class="live-label">LIVE</span></h2>
+            <div class="btn-list">
+                <a href="https://apnews.com/" target="_blank" class="btn">Associated Press</a>
+                <a href="https://www.reuters.com/world/" target="_blank" class="btn">Reuters World News</a>
+            </div>
+        </div>
+
+        <div class="card bias">
+            <h2>Bias Check</h2>
+            <div class="btn-list">
+                <a href="https://ground.news/" target="_blank" class="btn">Ground News</a>
+                <a href="https://www.allsides.com/unbiased-balanced-news" target="_blank" class="btn">AllSides</a>
+            </div>
+        </div>
+
+        <div class="card deep">
+            <h2>Deep Dive</h2>
+            <div class="btn-list">
+                <a href="https://www.ncregister.com/" target="_blank" class="btn">National Catholic Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById('date').innerText = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+</script>
+
+</body>
+</html>
